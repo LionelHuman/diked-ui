@@ -15,6 +15,51 @@
 * 配套后端代码仓库地址[RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue) 或 [RuoYi-Vue-fast](https://gitcode.com/yangzongzhuan/RuoYi-Vue-fast) 版本。
 * 阿里云折扣场：[点我进入](http://aly.ruoyi.vip)，腾讯云秒杀场：[点我进入](http://txy.ruoyi.vip)&nbsp;&nbsp;
 
+## 本地开发与改动说明
+
+本项目基于 RuoYi-Vue3 v3.9.3（Vue 3 + Element Plus + Vite 6），在 macOS 上完成了以下本地适配。
+
+- 前端仓库：https://github.com/LionelHuman/diked-ui
+- 后端仓库（RuoYi-Vue v3.9.3）：https://github.com/LionelHuman/diked
+
+### 本地改动
+
+1. **后端接口地址**：`vite.config.js` 中 `baseUrl` 改为 `http://localhost:8888`（对应后端 `server.port: 8888`），开发环境的 `/dev-api` 和 `^/v3/api-docs/(.*)` 都会代理到该地址。
+2. **开发服务器端口**：`vite.config.js` 的 `server.port` 为 `80`，启动后直接访问 `http://localhost`。
+3. **依赖锁文件**：`.gitignore` 已取消忽略 `package-lock.json` 并提交了该文件，使用 `npm ci` 可以安装到完全一致的依赖版本；后续修改依赖后请用 `npm install` 更新锁文件。
+4. **Node 版本**：需要 Node 18+，本项目本地使用 Node 22（通过 nvm 切换）。
+
+### 启动前端
+
+先确保后端已启动在 `http://localhost:8888`（启动方式见后端仓库 README）。
+
+```bash
+# 确保使用 Node 22
+nvm use 22
+node -v
+
+# 安装依赖（首次或依赖变化时）
+npm ci        # 或 npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+启动后访问 `http://localhost`，默认管理员账号为 `admin / admin123`。
+
+### 代理说明
+
+- 开发环境由 `vite.config.js` 代理：`/dev-api` 重写为后端根路径（去掉 `/dev-api` 前缀），`/v3/api-docs/*` 直接转发。
+- `.env.development` 中 `VITE_APP_BASE_API = '/dev-api'`。
+- 如果后端端口改回 8080，需要同步修改 `vite.config.js` 的 `baseUrl`。
+
+### 构建
+
+```bash
+npm run build:prod   # 生产环境构建，产物在 dist/
+npm run build:stage  # 测试环境构建
+```
+
 # 版本对比
 
 RuoYi-Vue 前端项目的三个主要演进版本，方便你直观对比其技术栈差异（并行开发维护）。
